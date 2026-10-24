@@ -23,7 +23,6 @@ export default function MobileMenu({ items, active }: MobileMenuProps) {
     const t = useTranslations("Navbar")
     const [open, setOpen] = useState(false)
 
-    // Si la ventana llega al breakpoint md con el menú abierto, se cierra solo
     useEffect(() => {
         const mq = window.matchMedia("(min-width: 768px)")
         const onChange = (e: MediaQueryListEvent) => {
@@ -35,14 +34,11 @@ export default function MobileMenu({ items, active }: MobileMenuProps) {
 
     return (
         <Sheet open={open} onOpenChange={setOpen}>
-            <SheetTrigger>
-                <button
-                    type="button"
-                    aria-label={t("menu")}
-                    className="grid size-10 place-items-center rounded-md text-foreground/60 transition-colors hover:text-foreground md:hidden"
-                >
-                    <Menu className="size-5" />
-                </button>
+            <SheetTrigger
+                aria-label={t("menu")}
+                className="grid size-10 place-items-center rounded-md text-foreground/60 transition-colors hover:text-foreground md:hidden"
+            >
+                <Menu className="size-5" />
             </SheetTrigger>
 
             <SheetContent
@@ -63,26 +59,29 @@ export default function MobileMenu({ items, active }: MobileMenuProps) {
                             const isActive = active === id
                             return (
                                 <li key={id}>
-                                    <SheetClose>
-                                        <Link
-                                            href={`/#${id}`}
-                                            aria-current={isActive ? "location" : undefined}
-                                            className={cn(
-                                                "flex items-center gap-3 rounded-md py-3 text-2xl transition-colors",
-                                                isActive
-                                                    ? "text-foreground"
-                                                    : "text-foreground/60 hover:text-foreground"
-                                            )}
-                                        >
-                                            <span
-                                                aria-hidden
+                                    <SheetClose
+                                        nativeButton={false}
+                                        render={
+                                            <Link
+                                                href={`/#${id}`}
+                                                aria-current={isActive ? "location" : undefined}
                                                 className={cn(
-                                                    "h-px w-4 transition-colors",
-                                                    isActive ? "bg-foreground" : "bg-transparent"
+                                                    "flex items-center gap-3 rounded-md py-3 text-2xl transition-colors",
+                                                    isActive
+                                                        ? "text-foreground"
+                                                        : "text-foreground/60 hover:text-foreground"
                                                 )}
                                             />
-                                            {label}
-                                        </Link>
+                                        }
+                                    >
+                                        <span
+                                            aria-hidden
+                                            className={cn(
+                                                "h-px w-4 transition-colors",
+                                                isActive ? "bg-foreground" : "bg-transparent"
+                                            )}
+                                        />
+                                        {label}
                                     </SheetClose>
                                 </li>
                             )
