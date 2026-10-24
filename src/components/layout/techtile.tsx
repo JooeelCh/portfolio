@@ -74,7 +74,7 @@ export function TechTile({ item, learningIndex = 0, className }: Props) {
       ) : (
         <TechIcon icon={item.icon} />
       )}
-      <span className="block min-h-[2lh] text-balance font-mono text-[11px] leading-tight text-[color:var(--text)] [overflow-wrap:anywhere] sm:text-[13px]">
+      <span className="block min-h-[2lh] text-balance font-mono text-[11px] leading-tight text-[color:var(--text)] [overflow-wrap:anywhere] sm:text-xs 2xl:text-[13px]">
         {item.name}
       </span>
     </motion.li>

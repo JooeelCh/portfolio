@@ -20,10 +20,10 @@ export function Stack() {
         className="glow-bottom scroll-mt-24 px-6 py-24 sm:py-28 md:px-12"
       >
         <div className="section-container">
-          <div className="flex flex-wrap items-center justify-between gap-6">
+          <div className="flex items-center justify-between gap-4 sm:gap-6">
             <h2
               id="stack-title"
-              className="text-4xl sm:text-5xl lg:text-6xl"
+              className="min-w-0 text-balance text-3xl leading-tight sm:text-5xl lg:text-6xl"
             >
               {t("title")}
             </h2>
@@ -41,7 +41,7 @@ export function Stack() {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: 0.1 }}
-            className="mt-12 grid items-stretch gap-6 lg:grid-cols-3"
+            className="mt-12 grid items-stretch gap-6 xl:grid-cols-3"
           >
             {stackCategories.map((category) => (
               <StackCategoryCard

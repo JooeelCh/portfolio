@@ -11,7 +11,7 @@ type Props = {
   showLearning: boolean;
 };
 
-const GRID = "grid grid-cols-3 gap-3 sm:gap-4";
+const GRID = "grid grid-cols-[repeat(auto-fill,minmax(80px,1fr))] gap-3 sm:grid-cols-[repeat(auto-fill,minmax(96px,1fr))] sm:gap-4";
 
 export function StackCategoryCard({
   category,

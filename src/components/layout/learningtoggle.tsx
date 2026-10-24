@@ -35,7 +35,7 @@ export function LearningToggle({
         className,
       )}
     >
-      <GraduationCap className="size-7" aria-hidden="true" />
+      <GraduationCap className="size-6 sm:size-7" aria-hidden="true" />
       <span className="hidden font-mono text-sm sm:inline">{label}</span>
 
       <span
