@@ -2,13 +2,12 @@ import type { LucideIcon } from "lucide-react";
 import { CodeXml, Database, Wrench } from "lucide-react";
 import type { SimpleIcon } from "simple-icons";
 import { siNextdotjs, siHtml5, siCss, siTailwindcss, siReact, siTypescript, siJavascript, siAngular } from "simple-icons"
-import { siPython, siNodedotjs, siCplusplus, siMysql, siPostgresql, siFastapi, siExpress }  from "simple-icons"
-import { siCursor, siPostman, siFigma, siNotion, siGit, siDocker, siN8n } from "simple-icons"
+import { siPython, siNodedotjs, siCplusplus, siMysql, siPostgresql, siFastapi, siExpress, siDotnet }  from "simple-icons"
+import { siCursor, siPostman, siFigma, siNotion, siGit, siDocker, siN8n} from "simple-icons"
 
 
 // Solo hacen falta `title` y `path`. Si una marca no existe en Simple Icons
 // se usa un SVG propio: { title: "X", path: "M0 0h24v24H0z" } (path en viewBox 0 0 24 24).
-
 export type TechIcon = Pick<SimpleIcon, "title" | "path">;
 
 export type TechItem = {
@@ -45,7 +44,8 @@ const backend = [
   { id: "cpp", name: "C++", icon: siCplusplus, learning: false },
   { id: "mysql", name: "MySQL", icon: siMysql, learning: false },
   { id: "postgresql", name: "PostgreSQL", icon: siPostgresql, learning: false },
-  { id: "fastapi", name: "FastAPI", icon: siFastapi, learning: true}
+  { id: "fastapi", name: "FastAPI", icon: siFastapi, learning: false},
+  { id: "net", name:".NET", icon: siDotnet, learning: true}
 ] as const satisfies readonly TechItem[];
 
 const tools = [
