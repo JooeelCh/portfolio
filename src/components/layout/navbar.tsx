@@ -1,6 +1,6 @@
 "use client"
 
-import { AnimatePresence, MotionConfig, motion } from "motion/react"
+import { AnimatePresence, MotionConfig, motion, useScroll } from "motion/react"
 import { House } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { Link } from "@/i18n/navigation"
@@ -17,6 +17,7 @@ const spring = { type: "spring", stiffness: 380, damping: 32 } as const
 export default function Navbar() {
     const t = useTranslations("Navbar")
     const { active, ready } = useActiveSection()
+    const { scrollYProgress } = useScroll()
     const inHero = active === "hero"
     const items = links.map((id) => ({ id, label: t(id) }))
 
@@ -78,7 +79,7 @@ export default function Navbar() {
                                         {isActive && (
                                             <motion.span
                                                 layoutId="nav-underline"
-                                                className="absolute inset-x-0 -bottom-0.5 h-px bg-foreground"
+                                                className="absolute inset-x-0 -bottom-0.5 h-px bg-highlight"
                                             />
                                         )}
                                     </Link>
@@ -93,6 +94,11 @@ export default function Navbar() {
                     <LanguageSwitcher />
                     <MobileMenu items={items} active={active} />
                 </div>
+                <motion.div
+                    aria-hidden
+                    style={{ scaleX: scrollYProgress }}
+                    className="absolute inset-x-0 -bottom-px h-0.5 origin-left bg-linear-to-r from-(--cta-from) to-highlight"
+                />
             </header>
         </MotionConfig>
     )

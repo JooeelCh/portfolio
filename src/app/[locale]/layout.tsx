@@ -8,6 +8,7 @@ import { Footer } from "@/components/layout/footer";
 import ThemeProvider from "@/components/layout/theme-provider";
 import ThemeRestore from "@/components/layout/theme-restore";
 import { Toaster } from "@/components/ui/sonner";
+import Backdrop from "@/components/layout/backdrop";
 import HashScroll from "@/components/layout/hash-scroll";
 import { siteUrl } from "@/lib/site";
 import "../globals.css";
@@ -56,6 +57,7 @@ export default async function LocaleLayout({
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <ThemeRestore />
           <HashScroll />
+          <Backdrop />
           <Toaster />
           <NextIntlClientProvider>
             <Navbar />

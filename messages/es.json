@@ -15,7 +15,9 @@
     },
 
     "Hero": {
-        "availability": {
+    "roles": ["Desarrollador Full Stack","Aplicaciones web a medida","Estudiante de Ingeniería en Sistemas"],
+    "scroll": "Ir a la sección Sobre mí",
+    "availability": {
           "available": "Disponible",
           "busy": "No disponible"
         },

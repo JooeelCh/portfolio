@@ -2,6 +2,7 @@ import { useTranslations } from "next-intl";
 
 import { socialLinks } from "@/content/socials";
 import { ContactForm } from "@/components/contact/contact-form";
+import { SectionTitle } from "../layout/section-title";
 import { Reveal } from "@/components/layout/reveal";
 
 export function Contact() {
@@ -11,12 +12,12 @@ export function Contact() {
     <section
       id="contact"
       aria-labelledby="contact-title"
-      className="glow-bottom flex min-h-dvh w-full flex-col px-6 pt-28 pb-[calc(var(--footer-overlap,0px)+2rem)] md:px-12 md:pt-36"
+      className="flex min-h-dvh w-full flex-col px-6 pt-28 pb-8 md:px-12 md:pt-36"
     >
       <div className="section-container flex flex-1 flex-col">
-        <h2 id="contact-title" className="text-4xl sm:text-5xl lg:text-6xl">
+        <SectionTitle id="contact-title" className="text-4xl sm:text-5xl lg:text-6xl">
           {t("title")}
-        </h2>
+        </SectionTitle>
 
         <div className="flex flex-1 items-center py-8">
           <div className="grid w-full gap-10 lg:grid-cols-[2fr_3fr] lg:items-start lg:gap-20">
@@ -39,7 +40,7 @@ export function Contact() {
                       {...(external
                         ? { target: "_blank", rel: "noopener noreferrer" }
                         : {})}
-                      className="inline-flex size-11 items-center justify-center rounded-lg bg-secondary text-foreground transition-colors hover:bg-secondary/80 focus-visible:border-primary focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-accent/40"
+                      className="inline-flex size-11 items-center justify-center rounded-lg bg-secondary text-foreground transition-[translate,background-color] hover:-translate-y-0.5 hover:bg-highlight/30 focus-visible:border-primary focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-accent/40"
                     >
                       <Icon aria-hidden className="size-5" />
                     </a>

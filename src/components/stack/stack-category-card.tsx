@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from "motion/react";
 import type { StackCategory } from "@/content/stack";
 import { cn } from "@/lib/utils";
 import { TechTile } from "@/components/stack/tech-tile";
+import { trackPointer } from "@/lib/pointer-glow";
 import { cardVariants } from "@/content/motion";
 
 type Props = {
@@ -27,9 +28,10 @@ export function StackCategoryCard({
     <motion.article
       layout
       variants={cardVariants}
+      onPointerMove={trackPointer}
       style={{ borderRadius: 24 }}
       className={cn(
-        "flex flex-col border p-5 sm:p-7",
+        "spotlight flex flex-col border p-5 sm:p-7",
         "border-[color-mix(in_oklab,var(--secondary)_25%,transparent)]",
         "bg-gradient-to-b from-transparent to-[color-mix(in_oklab,var(--secondary)_22%,transparent)]",
       )}
@@ -39,7 +41,7 @@ export function StackCategoryCard({
         className="border-b border-[color-mix(in_oklab,var(--secondary)_30%,transparent)] pb-5"
       >
         <h3 className="flex items-center gap-3 font-title text-2xl text-[color:var(--foreground)]">
-          <Icon className="size-5 text-[color:var(--accent)]" aria-hidden="true" />
+          <Icon className="size-5 text-highlight" aria-hidden="true" />
           {title}
         </h3>
         <p className="mt-3 font-sans text-sm text-[color:var(--primary)]">

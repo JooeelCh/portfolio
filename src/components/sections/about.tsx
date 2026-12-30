@@ -1,6 +1,8 @@
 import { useTranslations } from "next-intl";
 import { AboutProfileCard } from "@/components/about/about-profile-card";
 import { ArrowUpRight } from "lucide-react";
+import { Reveal } from "@/components/layout/reveal";
+import { SectionTitle } from "@/components/layout/section-title";
 
 export function About() {
   const t = useTranslations("About");
@@ -10,38 +12,35 @@ export function About() {
     <section
       id="about"
       aria-labelledby="about-title"
-      className="glow-top min-h-dvh scroll-mt-24 px-6 pt-28 pb-20 md:px-12"
+      className="min-h-dvh scroll-mt-24 px-6 pt-28 pb-20 md:px-12"
     >
       <div className="section-container flex flex-col gap-20">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,28rem)] lg:items-center lg:gap-16">
           <div>
-            <h2
-              id="about-title"
-              className="text-4xl leading-tight md:text-6xl"
-            >
+            <SectionTitle id="about-title" className="text-4xl leading-tight md:text-6xl">
               {t("title")}
-            </h2>
+            </SectionTitle>
 
-            <div className="mt-10 max-w-[90ch] space-y-6 text-base leading-relaxed md:text-lg">
+            <Reveal className="mt-10 max-w-[90ch] space-y-6 text-base leading-relaxed md:text-lg">
               {paragraphs.map((text, i) => (
                 <p key={i}>{text}</p>
               ))}
-            </div>
+            </Reveal>
           </div>
-          <div className="self-end">
+          <Reveal className="self-end" delay={0.15}>
             <AboutProfileCard />
-          </div>
+          </Reveal>
         </div>
 
-        <div className="rounded-3xl bg-linear-to-b from-secondary/20 to-transparent px-6 py-10 text-center md:px-12">
+        <Reveal className="rounded-3xl bg-linear-to-b from-secondary/20 to-transparent px-6 py-10 text-center md:px-12">
           <p className="mx-auto max-w-[120ch] font-heading text-sm leading-relaxed md:text-base">
             {t("cta.text")}
           </p>
-          <a href="#contact" className="btn mt-5 gap-1.5">
+          <a href="#contact" className="btn btn-primary mt-5 gap-1.5">
             {t("cta.button")}
             <ArrowUpRight aria-hidden className="size-4" />
           </a>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

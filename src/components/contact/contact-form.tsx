@@ -19,8 +19,8 @@ import { cn } from "@/lib/utils";
 type ErrorCode = Exclude<ContactResult, { ok: true }>["code"] | "network";
 
 const controlClass = cn(
-  "h-11 rounded-md border border-foreground/35 bg-transparent px-3 font-sans text-base shadow-none md:text-sm",
-  "dark:bg-transparent",
+  "h-11 rounded-md border border-foreground/35 bg-background/70 px-3 font-sans text-base shadow-none md:text-sm",
+  "dark:bg-background/70",
   "transition-colors hover:border-foreground/60",
   "focus-visible:border-primary focus-visible:ring-[3px] focus-visible:ring-accent/40",
   "aria-invalid:border-destructive aria-invalid:hover:border-destructive aria-invalid:focus-visible:border-destructive",
@@ -226,7 +226,7 @@ export function ContactForm() {
             type="submit"
             disabled={isSubmitting}
             aria-busy={isSubmitting}
-            className="h-11 w-full rounded-full bg-secondary px-6 font-heading text-xs uppercase tracking-wider text-foreground hover:bg-secondary/80 disabled:opacity-70 sm:h-10 sm:w-auto"
+            className="h-11 w-full btn-primary rounded-full px-6 font-heading text-xs uppercase tracking-wider transition-shadow disabled:opacity-70 sm:h-10 sm:w-auto"
           >
             {isSubmitting ? t("form.submitting") : t("form.submit")}
             {isSubmitting ? <Spinner /> : <Send aria-hidden />}

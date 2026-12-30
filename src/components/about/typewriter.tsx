@@ -1,7 +1,8 @@
 "use client";
 
-import { animate, motion, useInView, useReducedMotion } from "motion/react";
+import { animate, motion, useInView } from "motion/react";
 import { useEffect, useRef, useState } from "react";
+import { useHydratedReducedMotion } from "@/lib/hooks/use-hydrated-reduced-motion";
 
 type Row = { key: string; label: string; value: string };
 type Status = "pending" | "typing" | "done";
@@ -15,12 +16,12 @@ type Props = {
 export function AboutTypewriter({ rows, speed = 20, className }: Props) {
   const ref = useRef<HTMLDListElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.5 });
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useHydratedReducedMotion();
 
   const [current, setCurrent] = useState(0);
 
   const started = inView && !reduceMotion;
-  const finished = Boolean(reduceMotion) || current >= rows.length;
+  const finished = reduceMotion || current >= rows.length;
 
   return (
     <dl ref={ref} className={className}>

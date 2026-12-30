@@ -6,6 +6,7 @@
 
 @theme inline {
   --color-background: var(--background);
+  --color-highlight: var(--highlight);
   --color-foreground: var(--foreground);
   --font-title: var(--font-bitcount);
   --font-heading: var(--font-geist-mono);
@@ -98,7 +99,11 @@
   --radius: 0.625rem;
   --status-available: #15803d;
   --status-busy: #b91c1c;
-  --footer-overlap: 3rem;
+  --highlight: #0e7490;
+  --cta-from: #6b21a8;
+  --cta-to: #0e7490;
+  --cta-fg: #ffffff;
+  --aurora-opacity: 0.22;
 }
 
 .dark {
@@ -125,71 +130,147 @@
   --destructive: oklch(0.704 0.191 22.216);
   --status-available: #4ade80;
   --status-busy: #f87171;
+  --highlight: #22d3ee;
+  --cta-from: #c084fc;
+  --cta-to: #22d3ee;
+  --cta-fg: #0b080d;
+  --aurora-opacity: 0.3;
 }
 
-@media (min-width: 48rem) {
-  :root {
-    --footer-overlap: 4.25rem;
-  }
+/* FONDO: matriz de puntos */
+@property --glow-x {
+  syntax: "<length-percentage>";
+  inherits: true;
+  initial-value: 70%;
 }
 
-/* BACKGROUND */
+@property --glow-y {
+  syntax: "<length-percentage>";
+  inherits: true;
+  initial-value: 30%;
+}
+
 @layer components {
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: -10;
+    overflow: hidden;
+    pointer-events: none;
+  }
 
-  .glow-top,
-  .glow-bottom {
+  .backdrop > * {
+    position: absolute;
+    inset: 0;
+  }
+
+  .backdrop-dots,
+  .backdrop-lit {
+    background-size: 24px 24px;
+  }
+
+  .backdrop-dots {
+    background-image: radial-gradient(circle, color-mix(in oklab, var(--foreground) 14%, transparent) 1px, transparent 1.6px);
+  }
+
+  .backdrop-lit {
+    background-image: radial-gradient(circle, var(--highlight) 1.4px, transparent 2px);
+    opacity: 0.65;
+    mask-image: radial-gradient(240px circle at var(--glow-x) var(--glow-y), #000, transparent);
+  }
+
+  .backdrop-aurora::before,
+  .backdrop-aurora::after {
+    content: "";
+    position: absolute;
+    width: 80vmax;
+    height: 80vmax;
+    border-radius: 50%;
+    opacity: var(--aurora-opacity);
+  }
+
+  .backdrop-aurora::before {
+    top: -35vmax;
+    right: -25vmax;
+    background: radial-gradient(closest-side, var(--cta-from), transparent);
+  }
+
+  .backdrop-aurora::after {
+    bottom: -45vmax;
+    left: -30vmax;
+    background: radial-gradient(closest-side, var(--highlight), transparent);
+  }
+
+  /* Tarjetas con brillo que sigue al cursor */
+  .spotlight {
     position: relative;
     isolation: isolate;
-    background-color: var(--background);
-    background-image:
-      radial-gradient(min(70vw, 1000px) clamp(360px, 75dvh, 700px) at 72% var(--glow-y),
-        color-mix(in oklab, var(--accent) 88%, transparent) 0%,
-        color-mix(in oklab, var(--accent) 86%, transparent) 10%,
-        color-mix(in oklab, var(--accent) 80%, transparent) 20%,
-        color-mix(in oklab, var(--accent) 70%, transparent) 30%,
-        color-mix(in oklab, var(--accent) 58%, transparent) 40%,
-        color-mix(in oklab, var(--accent) 44%, transparent) 50%,
-        color-mix(in oklab, var(--accent) 30%, transparent) 60%,
-        color-mix(in oklab, var(--accent) 18%, transparent) 70%,
-        color-mix(in oklab, var(--accent) 8%, transparent) 80%,
-        color-mix(in oklab, var(--accent) 2%, transparent) 90%,
-        transparent 100%),
-      radial-gradient(min(95vw, 1370px) clamp(300px, 65dvh, 590px) at 38% var(--glow-y),
-        color-mix(in oklab, var(--accent) 50%, transparent) 0%,
-        color-mix(in oklab, var(--accent) 49%, transparent) 10%,
-        color-mix(in oklab, var(--accent) 45%, transparent) 20%,
-        color-mix(in oklab, var(--accent) 40%, transparent) 30%,
-        color-mix(in oklab, var(--accent) 33%, transparent) 40%,
-        color-mix(in oklab, var(--accent) 25%, transparent) 50%,
-        color-mix(in oklab, var(--accent) 17%, transparent) 60%,
-        color-mix(in oklab, var(--accent) 10%, transparent) 70%,
-        color-mix(in oklab, var(--accent) 5%, transparent) 80%,
-        color-mix(in oklab, var(--accent) 1%, transparent) 90%,
-        transparent 100%);
+    background-color: color-mix(in oklab, var(--background) 82%, transparent);
+    transition: translate 0.25s ease, border-color 0.25s ease;
   }
 
-  .glow-top {
-    --glow-y: 0%;
-    --noise-dir: to bottom;
-  }
-
-  .glow-bottom {
-    --glow-y: 100%;
-    --noise-dir: to top;
-  }
-
-  .glow-top::after,
-  .glow-bottom::after {
+  .spotlight::before {
     content: "";
     position: absolute;
     inset: 0;
     z-index: -1;
+    border-radius: inherit;
     pointer-events: none;
-    opacity: 0.06;
-    mix-blend-mode: overlay;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    mask-image: linear-gradient(var(--noise-dir), #000 35%, transparent 85%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    background: radial-gradient(320px circle at var(--glow-x) var(--glow-y), color-mix(in oklab, var(--highlight) 18%, transparent), transparent 70%);
   }
+
+  @media (hover: hover) {
+    .spotlight:hover {
+      translate: 0 -4px;
+      border-color: color-mix(in oklab, var(--highlight) 45%, transparent);
+    }
+
+    .spotlight:hover::before {
+      opacity: 1;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .backdrop-aurora::before {
+    animation: aurora 24s ease-in-out infinite alternate;
+  }
+
+  .backdrop-aurora::after {
+    animation: aurora 30s ease-in-out infinite alternate-reverse;
+  }
+
+  @media (hover: none) {
+    .backdrop-lit {
+      animation: wander 18s ease-in-out infinite alternate;
+    }
+  }
+
+  .hero-ring::before {
+    animation: spin 9s linear infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spotlight,
+  .spotlight:hover {
+    translate: none;
+    transition: none;
+  }
+}
+
+@keyframes aurora {
+  to {
+    transform: translate(-14vmax, 12vmax) scale(1.2);
+  }
+}
+
+@keyframes wander {
+  0% { --glow-x: 15%; --glow-y: 20%; }
+  50% { --glow-x: 85%; --glow-y: 45%; }
+  100% { --glow-x: 30%; --glow-y: 85%; }
 }
 
 /* BOTON */
@@ -223,7 +304,26 @@
   padding: 0;
 }
 
+.btn-primary {
+  background: linear-gradient(100deg, var(--cta-from), var(--cta-to));
+  color: var(--cta-fg);
+}
+
+@media (hover: hover) {
+  .btn-primary:hover {
+    box-shadow: 0 8px 28px -8px var(--cta-to);
+  }
+}
+
 /* HERO */
+.hero-ring::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: conic-gradient(var(--cta-from), var(--highlight), transparent 70%, var(--cta-from));
+}
+
 .hero-badge {
   display: inline-flex;
   align-items: center;

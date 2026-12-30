@@ -1,5 +1,8 @@
+"use client";
+
 import { Terminal } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { trackPointer } from "@/lib/pointer-glow";
 import { AboutTypewriter } from "@/components/about/typewriter";
 
 const ROWS = ["role", "education", "location", "focus", "openTo"] as const;
@@ -15,8 +18,9 @@ export function AboutProfileCard() {
 
   return (
     <aside
+      onPointerMove={trackPointer}
       aria-label={t("title")}
-      className="w-full rounded-2xl border border-secondary/30 bg-primary/10 p-6 font-text text-sm backdrop-blur-sm"
+      className="spotlight w-full rounded-2xl border border-secondary/30 bg-primary/10 p-6 font-text text-sm backdrop-blur-sm"
     >
       <div className="flex items-center justify-between border-b border-secondary/30 pb-4 text-foreground/60">
         <p>{t("title")}</p>
