@@ -1,6 +1,5 @@
 import { useTranslations } from "next-intl";
-import { AboutProfileCard } from "@/components/layout/aboutprofilecard";
-import { Button } from "@/components/ui/button";
+import { AboutProfileCard } from "@/components/about/about-profile-card";
 import { ArrowUpRight } from "lucide-react";
 
 export function About() {
@@ -38,10 +37,10 @@ export function About() {
           <p className="mx-auto max-w-[120ch] font-heading text-sm leading-relaxed md:text-base">
             {t("cta.text")}
           </p>
-          <Button className="btn mt-5">
-            <a href="#contact">{t("cta.button")}</a>
-            <ArrowUpRight />
-          </Button>
+          <a href="#contact" className="btn mt-5 gap-1.5">
+            {t("cta.button")}
+            <ArrowUpRight aria-hidden className="size-4" />
+          </a>
         </div>
       </div>
     </section>

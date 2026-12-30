@@ -4,11 +4,11 @@ import { AnimatePresence, MotionConfig, motion } from "motion/react"
 import { House } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { Link } from "@/i18n/navigation"
-import { useActiveSection } from "@/lib/hooks/useSection"
+import { useActiveSection } from "@/lib/hooks/use-section"
 import { cn } from "@/lib/utils"
-import LanguageSwitcher from "./languageswitcher"
-import ThemeSwitcher from "./themeswitcher"
-import MobileMenu from "./mobilemenu"
+import LanguageSwitcher from "@/components/layout/language-switcher"
+import ThemeSwitcher from "@/components/layout/theme-switcher"
+import MobileMenu from "@/components/layout/mobile-menu"
 
 const links = ["about", "stack", "projects", "contact"] as const
 

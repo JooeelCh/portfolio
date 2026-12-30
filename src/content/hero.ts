@@ -5,7 +5,7 @@ export type HeroContent = {
   availability: Availability
   photo: string
   cv: { es: string; en: string }
-  social: { github: string; linkedin: string }
+  social: { github: string; linkedin: string; email: string }
 }
 
 export const heroContent: HeroContent = {
@@ -16,5 +16,6 @@ export const heroContent: HeroContent = {
   social: {
     github: "https://github.com/JooeelCh",
     linkedin: "https://www.linkedin.com/in/joel-chubrega-bb6110249/",
+    email: "joelchubrega@hotmail.com",
   },
 }

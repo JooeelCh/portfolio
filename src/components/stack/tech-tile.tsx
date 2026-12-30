@@ -1,9 +1,9 @@
 import { motion, useReducedMotion } from "motion/react";
 import type { TechIcon as TechIconData, TechItem } from "@/content/stack";
 import { cn } from "@/lib/utils";
-import { DashedBorder } from "./dashedborder";
-import { TechIcon } from "./techicon";
-import { tileVariants } from "../../content/motion";
+import { DashedBorder } from "@/components/stack/dashed-border";
+import { TechIcon } from "@/components/stack/tech-icon";
+import { tileVariants } from "@/content/motion";
 
 type Props = {
   item: TechItem;
@@ -63,7 +63,7 @@ export function TechTile({ item, learningIndex = 0, className }: Props) {
         "border-[color-mix(in_oklab,var(--secondary)_40%,transparent)]",
         "bg-[color-mix(in_oklab,var(--accent)_10%,transparent)]",
         "text-[color:var(--primary)] transition-colors duration-200",
-        "hover:border-[color:var(--accent)] hover:text-[color:var(--text)]",
+        "hover:border-[color:var(--accent)] hover:text-[color:var(--foreground)]",
         "data-[learning=true]:border-transparent",
         className,
       )}
@@ -74,7 +74,7 @@ export function TechTile({ item, learningIndex = 0, className }: Props) {
       ) : (
         <TechIcon icon={item.icon} />
       )}
-      <span className="block min-h-[2lh] text-balance font-mono text-[11px] leading-tight text-[color:var(--text)] [overflow-wrap:anywhere] sm:text-xs 2xl:text-[13px]">
+      <span className="block min-h-[2lh] text-balance font-mono text-[11px] leading-tight text-[color:var(--foreground)] [overflow-wrap:anywhere] sm:text-xs 2xl:text-[13px]">
         {item.name}
       </span>
     </motion.li>

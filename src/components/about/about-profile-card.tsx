@@ -1,6 +1,6 @@
 import { Terminal } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { AboutTypewriter } from "@/components/layout/typewritter";
+import { AboutTypewriter } from "@/components/about/typewriter";
 
 const ROWS = ["role", "education", "location", "focus", "openTo"] as const;
 
@@ -31,7 +31,7 @@ export function AboutProfileCard() {
 
       <AboutTypewriter
         rows={rows}
-        speed={80}
+        speed={28}
         className="mt-5 grid grid-cols-[6.5rem_1fr] gap-x-4 gap-y-4"
       />
     </aside>

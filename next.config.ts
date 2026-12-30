@@ -6,7 +6,7 @@ const nextConfig: NextConfig = {
   reactCompiler: true,
 
   images: {
-    formats: ["image/webp", "image/avif"],
+    formats: ["image/avif", "image/webp"],
   },
 };
 

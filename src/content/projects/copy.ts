@@ -8,7 +8,7 @@ export const projectsCopy: Record<ContentLocale, Record<ProjectSlug, ProjectCopy
     "ale-construcciones": {
       title: "Web Institucional Aleconstrucciones",
       description:
-        "Sitio web institucional con muestra de servicios, proyectos e identidad de la marca, monitoreado y actualizado desde un panel de administracion propio.",
+        "Sitio web institucional con muestra de servicios, proyectos e identidad de la marca, monitoreado y actualizado desde un panel de administración propio.",
     },
   },
   en: {

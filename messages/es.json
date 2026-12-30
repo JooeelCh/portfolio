@@ -1,13 +1,13 @@
 {
     "Metadata": {
-        "description": "Portfolio de Joel, desarrollador web freelance. Sitios web, automatizaciones y bots a medida con Next.js para negocios de Latinoamérica."
+        "description": "Joel Chubrega, estudiante de Ingeniería en Sistemas y desarrollador Full Stack. Aplicaciones web y soluciones digitales a medida."
     },
 
     "Navbar": {
         "home": "Inicio",
-        "menu": "Menu",
-        "closeMenu": "Cerrar menu",
-        "about": "Sobre mi",
+        "menu": "Menú",
+        "closeMenu": "Cerrar menú",
+        "about": "Sobre mí",
         "contact": "Contacto",
         "stack": "Stack",
         "projects": "Proyectos",
@@ -28,7 +28,7 @@
     },
 
     "About": {
-        "title": "Sobre mi",
+        "title": "Sobre mí",
         "p1": "Soy estudiante de Ingeniería en Sistemas de Información y desarrollador Full Stack, con experiencia en el desarrollo de aplicaciones web a medida y soluciones digitales adaptadas a las necesidades de cada cliente.",
         "p2": "Me enfoco en construir productos web sólidos, escalables y mantenibles, seleccionando las tecnologías y herramientas más adecuadas para cada proyecto.",
         "p3": "Además, me encuentro en constante aprendizaje a través del desarrollo de proyectos propios, explorando nuevas tecnologías, patrones de diseño y arquitecturas de software con el objetivo de ampliar mis conocimientos y mejorar continuamente mis prácticas de desarrollo y fortalecer mi perfil profesional.",
@@ -131,7 +131,7 @@
                   },
                   "send_failed": {
                     "title": "No se pudo enviar el mensaje",
-                    "description": "Hubo un problema con el servicio de correo. Inténtalo de nuevo en unos minutos o escríbeme directamente por correo."
+                    "description": "Hubo un problema con el servicio de correo. Inténtalo de nuevo en unos minutos o escríbeme a {email}."
                   },
                   "network": {
                     "title": "Sin conexión",
@@ -139,7 +139,7 @@
                   },
                   "unknown": {
                     "title": "Algo salió mal",
-                    "description": "Ocurrió un error inesperado. Inténtalo de nuevo más tarde."
+                    "description": "Ocurrió un error inesperado. Inténtalo más tarde o escríbeme a {email}."
                 }
             }
         }
@@ -155,5 +155,15 @@
             "linkedin": "LinkedIn (se abre en una pestaña nueva)",
             "email": "Enviar un correo"
         }
+    },
+    "NotFound": {
+        "title": "Página no encontrada",
+        "description": "La página que buscas no existe o se movió.",
+        "back": "Volver al inicio"
+    },
+    "Error": {
+        "title": "Algo salió mal",
+        "description": "Ocurrió un error inesperado.",
+        "retry": "Reintentar"
     }
 }

@@ -3,7 +3,7 @@
 import { Moon, Sun } from "lucide-react"
 import { useTheme } from "next-themes"
 import { useTranslations } from "next-intl"
-import { SlideSwitchFace, slideSwitchClass } from "./slideswitch"
+import { SlideSwitchFace, slideSwitchClass } from "@/components/layout/slide-switch"
 
 export default function ThemeSwitcher() {
     const t = useTranslations("Navbar")

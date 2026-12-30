@@ -205,11 +205,6 @@
   transition: transform 0.2s ease, filter 0.2s ease;
 }
 
-.btn:hover {
-  filter: brightness(1.12);
-  transform: translateY(-1px);
-}
-
 @media (hover: hover) {
   .btn:hover {
     filter: brightness(1.12);

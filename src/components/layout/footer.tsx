@@ -6,7 +6,7 @@ import { Link } from "@/i18n/navigation"
 const links = ["about", "stack", "projects", "contact"] as const
 
 const interactive =
-    "rounded-sm text-foreground/60 outline-none transition-colors hover:text-foreground " +
+    "rounded-sm text-foreground/75 outline-none transition-colors hover:text-foreground " +
     "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 " +
     "focus-visible:ring-offset-background motion-reduce:transition-none"
 
@@ -16,7 +16,7 @@ export async function Footer() {
     const year = new Date().getFullYear()
 
     return (
-        <footer className="glass-surface relative z-10 -mt-(--footer-overlap) border-t px-6 py-4 text-sm text-foreground/60">
+        <footer className="glass-surface relative z-10 -mt-(--footer-overlap) border-t px-6 py-4 text-sm text-foreground/75">
             <div className="flex flex-col items-center gap-6 md:grid md:grid-cols-[1fr_auto_1fr] md:gap-4">
                 <div className="flex flex-col items-center gap-1 text-center md:items-start md:text-left">
                     <p>{t("copyright", { year })}</p>

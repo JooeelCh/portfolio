@@ -29,8 +29,8 @@ export type StackCategory = {
 const frontend = [
   { id: "html", name: "HTML", icon: siHtml5, learning: false },
   { id: "css", name: "CSS", icon: siCss, learning: false},
-  { id: "javascript", name: "Javascript", icon: siJavascript, learning: false},
-  { id: "typescript", name: "Typescript", icon: siTypescript, learning: false},
+  { id: "javascript", name: "JavaScript", icon: siJavascript, learning: false},
+  { id: "typescript", name: "TypeScript", icon: siTypescript, learning: false},
   { id: "react", name: "React", icon: siReact, learning: false },
   { id: "tailwind", name: "Tailwind", icon: siTailwindcss, learning: false},
   { id: "nextjs", name: "Next.js", icon: siNextdotjs, learning: false },
@@ -54,7 +54,7 @@ const tools = [
   { id: "figma", name: "Figma", icon: siFigma, learning: false},
   { id: "notion", name: "Notion", icon: siNotion, learning: false},
   { id: "docker", name: "Docker", icon: siDocker, learning: false},
-  { id: "git", name: "GIT", icon: siGit, learning: false},
+  { id: "git", name: "Git", icon: siGit, learning: false},
   { id: "n8n", name: "n8n", icon: siN8n, learning: false}
 ] as const satisfies readonly TechItem[];
 

@@ -1,6 +1,6 @@
 {
   "Metadata": {
-    "description": "Joel's portfolio: freelance web developer building websites, automations and custom bots with Next.js for businesses across Latin America."
+    "description": "Joel Chubrega, Software Engineering student and Full Stack developer. Custom web applications and digital solutions."
   },
 
   "Navbar": {
@@ -11,11 +11,7 @@
     "contact": "Contact",
     "stack": "Stack",
     "projects": "Projects",
-    "theme": "Theme",
-    "themeToggle": "Toggle theme",
-    "themeLight": "Light",
-    "themeDark": "Dark",
-    "language": "Language"
+    "themeToggle": "Toggle theme"
   },
 
   "Hero": {
@@ -26,14 +22,14 @@
     "role": "Software Engineering Student & Fullstack Developer",
     "cv": "Resume",
     "contact": "Let's talk",
-    "photoAlt": "Hero Avatar",
+    "photoAlt": "Portrait of Joel Chubrega",
     "githubLabel": "GitHub (opens in a new tab)",
     "linkedinLabel": "LinkedIn (opens in a new tab)"
   },
 
   "About": {
     "title": "About me",
-    "p1": "I'm an Software Engineering student and Full Stack developer with experience building custom web applications and digital solutions tailored to each client's needs.",
+    "p1": "I'm a Software Engineering student and Full Stack developer with experience building custom web applications and digital solutions tailored to each client's needs.",
     "p2": "I focus on building solid, scalable and maintainable web products, choosing the technologies and tools best suited to each project.",
     "p3": "I'm also constantly learning through my own projects, exploring new technologies, design patterns and software architectures to broaden my knowledge, keep improving my development practices and strengthen my professional profile.",
     "card": {
@@ -132,7 +128,7 @@
         },
         "send_failed": {
           "title": "Message couldn't be sent",
-          "description": "There was a problem with the email service. Try again in a few minutes or email me directly."
+          "description": "There was a problem with the email service. Try again in a few minutes or email me at {email}."
         },
         "network": {
           "title": "No connection",
@@ -140,7 +136,7 @@
         },
         "unknown": {
           "title": "Something went wrong",
-          "description": "An unexpected error occurred. Please try again later."
+          "description": "An unexpected error occurred. Try again later or email me at {email}."
         }
       }
     }
@@ -156,5 +152,15 @@
       "linkedin": "LinkedIn (opens in a new tab)",
       "email": "Send an email"
     }
-  }
+  },
+    "NotFound": {
+        "title": "Page not found",
+        "description": "The page you're looking for doesn't exist or has moved.",
+        "back": "Back to home"
+    },
+    "Error": {
+        "title": "Something went wrong",
+        "description": "An unexpected error occurred.",
+        "retry": "Try again"
+    }
 }

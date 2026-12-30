@@ -12,6 +12,7 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
+import { heroContent } from "@/content/hero";
 import { CONTACT_REASONS, contactSchema, type ContactInput, } from "@/lib/schemas/contact";
 import { cn } from "@/lib/utils";
 
@@ -116,7 +117,9 @@ export function ContactForm() {
 
   function toastError(code: ErrorCode) {
     toast.error(t(`toast.error.${code}.title`), {
-      description: t(`toast.error.${code}.description`),
+      description: t(`toast.error.${code}.description`, {
+        email: heroContent.social.email,
+      }),
     });
   }
 

@@ -1,8 +1,8 @@
 import { AnimatePresence, motion } from "motion/react";
 import type { StackCategory } from "@/content/stack";
 import { cn } from "@/lib/utils";
-import { TechTile } from "./techtile";
-import { cardVariants } from "../../content/motion";
+import { TechTile } from "@/components/stack/tech-tile";
+import { cardVariants } from "@/content/motion";
 
 type Props = {
   category: StackCategory;
@@ -38,7 +38,7 @@ export function StackCategoryCard({
         layout
         className="border-b border-[color-mix(in_oklab,var(--secondary)_30%,transparent)] pb-5"
       >
-        <h3 className="flex items-center gap-3 font-display text-2xl text-[color:var(--text)]">
+        <h3 className="flex items-center gap-3 font-title text-2xl text-[color:var(--foreground)]">
           <Icon className="size-5 text-[color:var(--accent)]" aria-hidden="true" />
           {title}
         </h3>

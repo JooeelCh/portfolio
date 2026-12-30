@@ -1,8 +1,8 @@
 import { useTranslations } from "next-intl";
 
 import { socialLinks } from "@/content/socials";
-import { ContactForm } from "../layout/contactform";
-import { Reveal } from "../layout/reveal";
+import { ContactForm } from "@/components/contact/contact-form";
+import { Reveal } from "@/components/layout/reveal";
 
 export function Contact() {
   const t = useTranslations("Contact");

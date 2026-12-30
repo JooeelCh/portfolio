@@ -1,6 +1,6 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { getProjects } from "@/content/projects";
-import { ProjectsCarousel } from "../layout/projectscarousel";
+import { ProjectsCarousel } from "@/components/projects/projects-carousel";
 
 export async function Projects() {
   const [locale, t] = await Promise.all([getLocale(), getTranslations("Projects")]);

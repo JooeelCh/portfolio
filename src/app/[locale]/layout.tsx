@@ -5,9 +5,11 @@ import { routing } from "@/i18n/routing";
 import {Bitcount_Single ,Geist, Geist_Mono} from "next/font/google"
 import Navbar from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
-import ThemeProvider from "@/components/layout/themeprovider";
-import ThemeRestore from "@/components/layout/themerestore";
-import { Toaster } from "sonner";
+import ThemeProvider from "@/components/layout/theme-provider";
+import ThemeRestore from "@/components/layout/theme-restore";
+import { Toaster } from "@/components/ui/sonner";
+import HashScroll from "@/components/layout/hash-scroll";
+import { siteUrl } from "@/lib/site";
 import "../globals.css";
 
 const bitcount = Bitcount_Single({ subsets: ["latin"], variable: "--font-bitcount", display: "swap" })
@@ -19,12 +21,21 @@ export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations({ locale, namespace: "Metadata" });
 
   return {
+    metadataBase: new URL(siteUrl),
     title: "Portfolio - Joel Chubrega",
     description: t("description"),
+    alternates: {
+      canonical: `/${locale}`,
+      languages: Object.fromEntries(routing.locales.map((l) => [l, `/${l}`])),
+    },
     openGraph: {
+      type: "website",
+      url: `/${locale}`,
+      locale,
       title: "Portfolio - Joel Chubrega",
       description: t("description"),
     },
+    twitter: { card: "summary_large_image" },
   };
 }
 
@@ -44,6 +55,7 @@ export default async function LocaleLayout({
       <body>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <ThemeRestore />
+          <HashScroll />
           <Toaster />
           <NextIntlClientProvider>
             <Navbar />

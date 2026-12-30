@@ -1,21 +1,13 @@
 import Image from "next/image";
 import { Globe } from "lucide-react";
-import { siGithub } from "simple-icons";
+import { GithubIcon } from "@/components/icons/brand-icons";
 import { useTranslations } from "next-intl";
 import type { Project } from "@/content/projects";
 
 const iconButtonClass =
-  "grid size-10 place-items-center rounded-lg bg-secondary/80 text-text " +
+  "grid size-10 place-items-center rounded-lg bg-secondary/80 text-foreground " +
   "transition-transform hover:-translate-y-0.5 " +
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
-
-function GithubIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden className={className}>
-      <path d={siGithub.path} />
-    </svg>
-  );
-}
 
 export function ProjectCard({ project }: { project: Project }) {
   const t = useTranslations("Projects");
@@ -24,15 +16,15 @@ export function ProjectCard({ project }: { project: Project }) {
   return (
     <article className="grid gap-2.5 lg:grid-cols-[36fr_64fr]">
       <div className="order-2 flex flex-col rounded-[0_0_2rem_2rem] bg-gradient-to-b from-[color-mix(in_oklab,var(--secondary)_22%,transparent)] to-transparent p-6 sm:p-8 lg:order-1 lg:rounded-[2rem_0_0_2rem]">
-        <h3 className="font-display text-2xl uppercase leading-tight text-text">{title}</h3>
-        <p className="mt-5 font-mono text-[15px] leading-relaxed text-text">{description}</p>
+        <h3 className="font-title text-2xl uppercase leading-tight text-foreground">{title}</h3>
+        <p className="mt-5 font-mono text-[15px] leading-relaxed text-foreground">{description}</p>
 
         <div className="mt-auto flex flex-col gap-6 pt-8">
           <ul aria-label={t("techLabel")} className="flex flex-wrap gap-2.5">
             {tech.map((name) => (
               <li
                 key={name}
-                className="rounded-full bg-secondary/70 px-4 py-0.5 font-mono text-xs text-text"
+                className="rounded-full bg-secondary/70 px-4 py-0.5 font-mono text-xs text-foreground"
               >
                 {name}
               </li>
@@ -80,7 +72,7 @@ export function ProjectCard({ project }: { project: Project }) {
           />
         ) : (
           <div className="grid size-full place-items-center bg-linear-to from-secondary/30 to-transparent p-8 text-center">
-            <p className="font-display text-3xl uppercase text-text/70">{t("noPreview")}</p>
+            <p className="font-title text-3xl uppercase text-foreground/70">{t("noPreview")}</p>
           </div>
         )}
       </div>

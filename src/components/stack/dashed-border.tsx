@@ -44,7 +44,7 @@ export function DashedBorder({ delay = 0 }: Props) {
           duration: 3.2,
           delay: delay + 1,
           ease: "easeInOut",
-          repeat: Infinity,
+          repeat: 2,
         }}
       />
     </svg>
