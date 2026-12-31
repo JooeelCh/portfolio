@@ -1,5 +1,6 @@
 {
   "Metadata": {
+    "title": "Joel Chubrega · Full Stack Developer",
     "description": "Joel Chubrega, Software Engineering student and Full Stack developer. Custom web applications and digital solutions."
   },
 
@@ -21,7 +22,7 @@
       "available": "Available",
       "busy": "Unavailable"
     },
-    "role": "Software Engineering Student & Fullstack Developer",
+    "role": "Software Engineering Student & Full Stack Developer",
     "cv": "Resume",
     "contact": "Let's talk",
     "photoAlt": "Portrait of Joel Chubrega",
@@ -33,7 +34,7 @@
     "title": "About me",
     "p1": "I'm a Software Engineering student and Full Stack developer with experience building custom web applications and digital solutions tailored to each client's needs.",
     "p2": "I focus on building solid, scalable and maintainable web products, choosing the technologies and tools best suited to each project.",
-    "p3": "I'm also constantly learning through my own projects, exploring new technologies, design patterns and software architectures to broaden my knowledge, keep improving my development practices and strengthen my professional profile.",
+    "p3": "I also keep learning through my own projects, exploring new technologies, design patterns and software architectures.",
     "card": {
       "title": "~$ whoami",
       "cta": "cd projects",
@@ -86,8 +87,7 @@
   "Contact": {
     "title": "Contact",
     "heading": "Let's connect",
-    "intro": "Looking to build a website or take an idea to the next level? I'm available to talk about your project and find the right solution.",
-    "cta": "Fill out the form below and tell me a bit more about your idea. I'll get back to you shortly.",
+    "intro": "Looking to build a website or take an idea to the next level? Fill in the form and tell me about your project. I'll get back to you shortly.",
     "socials": {
       "github": "GitHub profile",
       "linkedin": "LinkedIn profile",

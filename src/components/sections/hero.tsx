@@ -14,6 +14,8 @@ export async function Hero() {
   const t = await getTranslations("Hero")
   const locale = await getLocale()
   const cvHref = heroContent.cv[locale === "en" ? "en" : "es"]
+  // Nombre con el que se guarda el archivo descargado.
+  const cvFileName = `${heroContent.name.replace(/\s+/g, "-")}-CV-${locale.toUpperCase()}.pdf`
   const isAvailable = heroContent.availability === "available"
 
   return (
@@ -54,7 +56,7 @@ export async function Hero() {
           />
 
           <div className="hero-reveal hero-d4 mt-5 flex w-full flex-wrap items-center justify-center gap-3 sm:w-auto lg:justify-start">
-            <a href={cvHref} download className={ctaButton}>
+            <a href={cvHref} download={cvFileName} className={ctaButton}>
               <File className="size-4 sm:size-5" />
               {t("cv")}
             </a>

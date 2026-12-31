@@ -12,7 +12,7 @@ export function About() {
     <section
       id="about"
       aria-labelledby="about-title"
-      className="min-h-dvh scroll-mt-24 px-6 pt-28 pb-20 md:px-12"
+      className="min-h-dvh px-6 pt-[clamp(6rem,14dvh,7rem)] pb-20 md:px-12"
     >
       <div className="section-container flex flex-col gap-20">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,28rem)] lg:items-center lg:gap-16">

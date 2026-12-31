@@ -9,7 +9,7 @@ export function Stack() {
     <section
       id="stack"
       aria-labelledby="stack-title"
-      className="scroll-mt-24 px-6 py-24 sm:py-28 md:px-12"
+      className="px-6 pt-[clamp(6rem,14dvh,7rem)] pb-24 sm:pb-28 md:px-12"
     >
       <div className="section-container">
         <StackBoard

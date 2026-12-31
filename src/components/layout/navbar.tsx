@@ -60,7 +60,7 @@ export default function Navbar() {
                         inHero ? "col-start-1 justify-self-start" : "col-start-2 justify-self-center"
                     )}
                 >
-                    <ul className="flex gap-8">
+                    <ul className="flex gap-6 whitespace-nowrap lg:gap-8">
                         {links.map((id) => {
                             const isActive = active === id
                             return (

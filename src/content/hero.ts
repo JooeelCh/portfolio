@@ -11,6 +11,7 @@ export type HeroContent = {
 export const heroContent: HeroContent = {
   name: "Joel Chubrega",
   availability: "available",
+  // Si cambia la foto, actualizar también hero-avatar-og.jpg (imagen al compartir).
   photo: "/images/hero-avatar.webp",
   cv: { es: "/cv/cv-es.pdf", en: "/cv/cv-en.pdf" },
   social: {

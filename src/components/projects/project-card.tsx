@@ -63,7 +63,7 @@ export function ProjectCard({ project }: { project: Project }) {
         </div>
       </div>
       
-      <div className="group/image relative order-1 aspect-3/2 overflow-hidden rounded-[2rem_2rem_0_0] lg:order-2 lg:rounded-[0_2rem_2rem_0]">
+      <div className="group/image relative order-1 aspect-3/2 overflow-hidden rounded-[2rem_2rem_0_0] lg:order-2 lg:aspect-auto lg:min-h-[clamp(22rem,calc(100dvh_-_15rem),min(40vw,35rem))] lg:rounded-[0_2rem_2rem_0]">
         {image ? (
           <Image
             src={image}
