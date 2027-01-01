@@ -1,6 +1,7 @@
 "use server";
 
 import { Resend } from "resend";
+import { checkBotId } from "botid/server";
 import { REASON_TAGS, contactSchema } from "@/lib/schemas/contact";
 import { getServerEnv } from "@/lib/env";
 
@@ -13,6 +14,17 @@ export type ContactResult =
   | { ok: false; code: "validation" | "send_failed" | "unknown" };
 
 const oneLine = (value: string) => value.replace(/[\r\n]+/g, " ").trim();
+
+// Si la verificación falla por un problema del servicio, se deja pasar: es
+// preferible recibir algo de spam a perder un mensaje real.
+async function isBot(): Promise<boolean> {
+  try {
+    return (await checkBotId()).isBot;
+  } catch (err) {
+    console.error("[contact] No se pudo verificar con BotID:", err);
+    return false;
+  }
+}
 
 export async function sendContactMessage(
   input: unknown,
@@ -28,13 +40,20 @@ export async function sendContactMessage(
     return { ok: true };
   }
 
-  // 2) Revalidación en el servidor con el mismo schema del cliente.
+  // 2) BotID. El código "send_failed" muestra el correo como alternativa,
+  //    por si alguna vez bloquea a una persona.
+  if (await isBot()) {
+    console.warn("[contact] Envío bloqueado por BotID");
+    return { ok: false, code: "send_failed" };
+  }
+
+  // 3) Revalidación en el servidor con el mismo schema del cliente.
   const parsed = contactSchema.safeParse(input);
   if (!parsed.success) {
     return { ok: false, code: "validation" };
   }
 
-  const { name, email, reason, subject, message } = parsed.data;
+  const { name, email, reason, message } = parsed.data;
 
   try {
     // El SDK de Node devuelve { data, error } y no lanza en errores de la API.
@@ -45,12 +64,11 @@ export async function sendContactMessage(
       from: env.CONTACT_FROM_EMAIL,
       to: env.CONTACT_TO_EMAIL,
       replyTo: email,
-      subject: `[${REASON_TAGS[reason]}] ${oneLine(subject)} — ${oneLine(name)}`,
+      subject: `[${REASON_TAGS[reason]}] ${oneLine(name)}`,
       text: [
         `Nombre: ${oneLine(name)}`,
         `Correo: ${email}`,
         `Motivo: ${REASON_TAGS[reason]}`,
-        `Asunto: ${oneLine(subject)}`,
         "",
         "Mensaje:",
         message,

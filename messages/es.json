@@ -12,17 +12,17 @@
         "contact": "Contacto",
         "stack": "Stack",
         "projects": "Proyectos",
-        "themeToggle": "Cambiar tema"
+        "themeToggle": "Cambiar tema",
+    "skip": "Saltar al contenido"
     },
 
     "Hero": {
-    "roles": ["Desarrollador Full Stack","Aplicaciones web a medida","Estudiante de Ingeniería en Sistemas"],
     "scroll": "Ir a la sección Sobre mí",
     "availability": {
           "available": "Disponible",
           "busy": "No disponible"
         },
-        "role": "Estudiante de Ingeniería en Sistemas y Desarrollador Full Stack",
+        "role": "Desarrollador Full Stack · Estudiante de Ingeniería en Sistemas",
         "cv": "Descargar CV",
         "contact": "Hablemos",
         "photoAlt": "Retrato de Joel Chubrega",
@@ -54,10 +54,6 @@
                 "value": "Proyectos freelance y empleo"
             }
             }
-        },
-        "cta": {
-            "text": "Estoy abierto a nuevas oportunidades profesionales y desafíos que me permitan aportar mis conocimientos técnicos, adquirir nuevas experiencias y seguir creciendo en el mundo IT y del desarrollo de software.",
-            "button": "Conectemos"
         }
     },
 
@@ -101,7 +97,6 @@
             "email": "Correo",
             "reason": "Motivo",
             "reasonPlaceholder": "Selecciona un motivo",
-            "subject": "Asunto",
             "message": "Mensaje",
             "submit": "Enviar",
             "submitting": "Enviando"
@@ -116,12 +111,14 @@
             "nameMax": "El nombre es demasiado largo (máximo 80 caracteres)",
             "emailInvalid": "Ingresa un correo válido",
             "reasonRequired": "Elige un motivo",
-            "subjectMin": "El asunto debe tener al menos 3 caracteres",
-            "subjectMax": "El asunto es demasiado largo (máximo 120 caracteres)",
             "messageMin": "El mensaje debe tener al menos 10 caracteres",
             "messageMax": "El mensaje es demasiado largo (máximo 2000 caracteres)"
         },
-        "toast": {
+        "copy": {
+      "label": "Copiar correo",
+      "done": "Correo copiado"
+    },
+    "toast": {
             "success": {
                 "title": "Mensaje enviado",
                 "description": "Gracias por escribir. Responderé al correo que indicaste."

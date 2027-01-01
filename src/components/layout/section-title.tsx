@@ -16,6 +16,7 @@ export function SectionTitle({ id, children, className }: Props) {
       {children}
       <motion.span
         aria-hidden="true"
+        data-motion-fallback
         className="mt-3 block h-1 w-24 origin-left rounded-full motion-reduce:transform-none! bg-linear-to-r from-(--cta-from) to-highlight"
         initial={{ scaleX: 0 }}
         whileInView={{ scaleX: 1 }}

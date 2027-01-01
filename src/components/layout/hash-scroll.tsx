@@ -14,6 +14,8 @@ export default function HashScroll() {
 
             const anchor = e.target.closest("a")
             if (!anchor || anchor.target === "_blank" || anchor.hasAttribute("download")) return
+            // El salto al contenido usa la navegación nativa, que además mueve el foco.
+            if (anchor.hasAttribute("data-skip-link")) return
 
             const url = new URL(anchor.href, window.location.href)
             if (url.origin !== window.location.origin || !url.hash) return

@@ -7,7 +7,7 @@ import { Contact } from "@/components/sections/contact";
 export default async function HomePage(){
   
   return(
-    <main className="">
+    <main id="main" tabIndex={-1} className="outline-none">
       <Hero />
       <About />
       <Stack />

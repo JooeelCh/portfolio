@@ -12,9 +12,9 @@ export async function Projects() {
     <section
       id="projects"
       aria-labelledby="projects-title"
-      className="flex min-h-dvh w-full flex-col px-6 pb-16 pt-[clamp(6rem,14dvh,7rem)] md:px-12"
+      className="flex min-h-dvh w-full flex-col justify-center px-6 pb-16 pt-[clamp(6rem,14dvh,7rem)] md:px-12"
     >
-      <div className="section-container flex flex-1 flex-col gap-8">  
+      <div className="section-container flex flex-col gap-8 lg:gap-[clamp(2rem,5dvh,3rem)]">
         <SectionTitle id="projects-title" className="text-4xl md:text-6xl">
           {t("title")}
         </SectionTitle>

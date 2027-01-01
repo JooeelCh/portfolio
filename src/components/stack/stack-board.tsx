@@ -25,6 +25,7 @@ export function StackBoard({ heading }: { heading: ReactNode }) {
       </div>
 
       <motion.div
+        data-motion-fallback
         variants={containerVariants}
         initial="hidden"
         whileInView="visible"

@@ -2,7 +2,7 @@ import type { LucideIcon } from "lucide-react";
 import { CodeXml, Database, Wrench } from "lucide-react";
 import type { SimpleIcon } from "simple-icons";
 import { siNextdotjs, siHtml5, siCss, siTailwindcss, siReact, siTypescript, siJavascript, siAngular } from "simple-icons"
-import { siPython, siNodedotjs, siCplusplus, siMysql, siPostgresql, siFastapi, siExpress, siDotnet }  from "simple-icons"
+import { siPython, siNodedotjs, siMysql, siPostgresql, siFastapi, siExpress, siDotnet }  from "simple-icons"
 import { siCursor, siPostman, siFigma, siNotion, siGit, siDocker, siN8n} from "simple-icons"
 
 
@@ -26,6 +26,12 @@ export type StackCategory = {
 };
 
 
+// Simple Icons no incluye C#.
+const csharp: TechIcon = {
+  title: "C#",
+  path: "M12.45 7.05A7 7 0 1 0 12.45 16.95L10.33 14.83A4 4 0 1 1 10.33 9.17ZM16.4 7h1.5l-1 10h-1.5zM20.1 7h1.5l-1 10h-1.5zM14.3 9.4H23v1.5h-8.7zM14 13.1h8.7v1.5H14z",
+};
+
 const frontend = [
   { id: "html", name: "HTML", icon: siHtml5, learning: false },
   { id: "css", name: "CSS", icon: siCss, learning: false},
@@ -41,7 +47,7 @@ const backend = [
   { id: "python", name: "Python", icon: siPython, learning: false},
   { id: "nodejs", name: "Node.js", icon: siNodedotjs, learning: false},
   { id: "express", name: "Express", icon: siExpress, learning: false },
-  { id: "cpp", name: "C++", icon: siCplusplus, learning: false },
+  { id: "csharp", name: "C#", icon: csharp, learning: false },
   { id: "mysql", name: "MySQL", icon: siMysql, learning: false },
   { id: "postgresql", name: "PostgreSQL", icon: siPostgresql, learning: false },
   { id: "fastapi", name: "FastAPI", icon: siFastapi, learning: false},

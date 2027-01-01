@@ -97,7 +97,7 @@ function TypewriterValue({
     <>
       {value.slice(0, count)}
       {status === "typing" && <Cursor />}
-      <span className="text-transparent">{value.slice(count)}</span>
+      <span className="typewriter-rest text-transparent">{value.slice(count)}</span>
     </>
   );
 }

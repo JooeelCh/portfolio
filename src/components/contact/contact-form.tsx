@@ -1,7 +1,8 @@
 "use client";
 
+import { useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Send } from "lucide-react";
+import { ChevronDown, CircleCheck, Send } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Controller, useForm, type Control, type FieldError as RHFError } from "react-hook-form";
 import { toast } from "sonner";
@@ -9,7 +10,6 @@ import { sendContactMessage, type ContactResult } from "@/actions/contact";
 import { Button } from "@/components/ui/button";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
 import { heroContent } from "@/content/hero";
@@ -19,19 +19,19 @@ import { cn } from "@/lib/utils";
 type ErrorCode = Exclude<ContactResult, { ok: true }>["code"] | "network";
 
 const controlClass = cn(
-  "h-11 rounded-md border border-foreground/35 bg-background/70 px-3 font-sans text-base shadow-none md:text-sm",
+  "h-11 rounded-md border border-foreground/50 bg-background/70 px-3 font-sans text-base shadow-none md:text-sm lg:h-[clamp(2.75rem,5dvh,3rem)] lg:text-(length:--text-note)",
   "dark:bg-background/70",
-  "transition-colors hover:border-foreground/60",
+  "transition-colors hover:border-foreground/75",
   "focus-visible:border-primary focus-visible:ring-[3px] focus-visible:ring-accent/40",
   "aria-invalid:border-destructive aria-invalid:hover:border-destructive aria-invalid:focus-visible:border-destructive",
   "disabled:cursor-not-allowed disabled:opacity-50",
 );
 
-const labelClass = "font-mono text-sm uppercase tracking-wider";
+const labelClass = "font-mono text-sm uppercase tracking-wider lg:text-[clamp(0.875rem,1.5dvh,0.9rem)]";
 
 type TextFieldProps = {
   control: Control<ContactInput>;
-  name: "name" | "email" | "subject";
+  name: "name" | "email";
   label: string;
   type?: string;
   autoComplete?: string;
@@ -73,6 +73,7 @@ function TextField({ control, name, label, type = "text", autoComplete }: TextFi
 
 export function ContactForm() {
   const t = useTranslations("Contact");
+  const [sent, setSent] = useState(false);
 
   const form = useForm<ContactInput>({
     resolver: zodResolver(contactSchema),
@@ -81,7 +82,6 @@ export function ContactForm() {
       name: "",
       email: "",
       reason: undefined,
-      subject: "",
       message: "",
       website: "",
     },
@@ -96,6 +96,7 @@ export function ContactForm() {
 
   async function onSubmit(values: ContactInput) {
     let result: ContactResult;
+    setSent(false);
 
     try {
       result = await sendContactMessage(values);
@@ -109,6 +110,7 @@ export function ContactForm() {
         description: t("toast.success.description"),
       });
       form.reset();
+      setSent(true);
       return;
     }
 
@@ -124,7 +126,8 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={form.handleSubmit(onSubmit)} noValidate>
+    // Al escribir otro mensaje se retira la confirmación anterior.
+    <form onSubmit={form.handleSubmit(onSubmit)} onChange={() => setSent(false)} noValidate>
       <fieldset
         disabled={isSubmitting}
         className="relative grid min-w-0 gap-x-6 gap-y-[clamp(1rem,2.6dvh,1.5rem)] sm:grid-cols-2"
@@ -147,45 +150,38 @@ export function ContactForm() {
           name="reason"
           control={form.control}
           render={({ field, fieldState }) => (
-            <Field data-invalid={fieldState.invalid}>
+            <Field data-invalid={fieldState.invalid} className="sm:col-span-2">
               <FieldLabel htmlFor="contact-reason" className={labelClass}>
                 {t("form.reason")}
               </FieldLabel>
-              <Select
-                name={field.name}
-                value={field.value ?? ""}
-                onValueChange={field.onChange}
-              >
-                <SelectTrigger
+              <div className="relative">
+                <select
+                  {...field}
+                  value={field.value ?? ""}
                   id="contact-reason"
-                  ref={field.ref}
-                  onBlur={field.onBlur}
                   aria-invalid={fieldState.invalid}
                   className={cn(
                     controlClass,
-                    "w-full data-[size=default]:h-11",
+                    "w-full appearance-none pr-10 outline-none [&>option]:bg-popover [&>option]:text-popover-foreground",
                   )}
                 >
-                  <SelectValue placeholder={t("form.reasonPlaceholder")}>
-                    {field.value ? t(`reasons.${field.value}`) : t("form.reasonPlaceholder")}
-                  </SelectValue>
-                </SelectTrigger>
-                <SelectContent>
+                  <option value="" disabled>
+                    {t("form.reasonPlaceholder")}
+                  </option>
                   {CONTACT_REASONS.map((reason) => (
-                    <SelectItem key={reason} value={reason}>
+                    <option key={reason} value={reason}>
                       {t(`reasons.${reason}`)}
-                    </SelectItem>
+                    </option>
                   ))}
-                </SelectContent>
-              </Select>
+                </select>
+                <ChevronDown
+                  aria-hidden
+                  className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-foreground/60"
+                />
+              </div>
               <FieldError errors={errorsFor(fieldState.error)} />
             </Field>
           )}
-        />
-        <TextField
-          control={form.control}
-          name="subject"
-          label={t("form.subject")}
         />
 
         <Controller
@@ -202,7 +198,7 @@ export function ContactForm() {
                 aria-invalid={fieldState.invalid}
                 className={cn(
                   controlClass,
-                  "h-auto min-h-[clamp(7rem,20dvh,12.5rem)] max-h-64 overflow-y-auto py-3",
+                  "h-auto min-h-[clamp(7rem,20dvh,12.5rem)] max-h-64 overflow-y-auto py-3 lg:h-auto lg:min-h-[clamp(7rem,calc(36dvh_-_8rem),13.6rem)] lg:max-h-96",
                 )}
               />
               <FieldError errors={errorsFor(fieldState.error)} />
@@ -226,11 +222,22 @@ export function ContactForm() {
             type="submit"
             disabled={isSubmitting}
             aria-busy={isSubmitting}
-            className="h-11 w-full btn-primary rounded-full px-6 font-heading text-xs uppercase tracking-wider transition-shadow disabled:opacity-70 sm:h-10 sm:w-auto"
+            className="h-11 w-full btn-primary rounded-full px-6 font-heading text-xs uppercase tracking-wider transition-shadow disabled:opacity-70 sm:h-10 sm:w-auto lg:h-[clamp(2.5rem,4.8dvh,2.88rem)] lg:px-[clamp(1.5rem,3dvh,1.8rem)] lg:text-[clamp(0.75rem,1.4dvh,0.84rem)]"
           >
             {isSubmitting ? t("form.submitting") : t("form.submit")}
             {isSubmitting ? <Spinner /> : <Send aria-hidden />}
           </Button>
+        </div>
+        <div role="status" className="sm:col-span-2">
+          {sent && (
+            <p className="flex items-start gap-3 rounded-md border border-status-available/50 p-4 text-sm">
+              <CircleCheck aria-hidden className="size-5 shrink-0 text-status-available" />
+              <span className="font-text">
+                <strong className="block">{t("toast.success.title")}</strong>
+                {t("toast.success.description")}
+              </span>
+            </p>
+          )}
         </div>
       </fieldset>
     </form>

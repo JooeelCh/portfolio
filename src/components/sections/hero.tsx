@@ -3,7 +3,6 @@ import { getLocale, getTranslations } from "next-intl/server"
 import { GithubIcon, LinkedinIcon } from "@/components/icons/brand-icons"
 import { heroContent } from "@/content/hero"
 import { ChevronDown, File, MessageCircle } from "lucide-react"
-import { RoleRotator } from "@/components/hero/role-rotator"
 
 const ctaButton =
   "btn min-h-11 min-w-max flex-1 basis-[calc(50%_-_0.375rem)] gap-1.5 [--btn-px:0.75rem] [--btn-fs:0.85rem] sm:flex-none sm:basis-auto sm:[--btn-px:2.25rem] sm:[--btn-fs:0.95rem]"
@@ -44,17 +43,15 @@ export async function Hero() {
 
           <h1
             id="hero-title"
-            className="hero-reveal hero-d2 bg-linear-to-r from-foreground via-(--cta-from) to-highlight bg-clip-text pb-1 text-4xl leading-none text-transparent sm:text-5xl xl:text-6xl"
+            className="hero-reveal hero-d2 bg-linear-to-r from-foreground via-(--cta-from) to-highlight bg-clip-text pb-1 text-4xl leading-none text-transparent sm:text-6xl lg:text-5xl xl:text-[clamp(4.5rem,8dvh,4.8rem)]"
           >
             {heroContent.name}
           </h1>
 
-          <RoleRotator
-            role={t("role")}
-            phrases={t.raw("roles") as string[]}
-            className="hero-reveal hero-d3 text-sm text-balance sm:text-base"
-          />
-
+          <p className="hero-reveal hero-d3 mt-1 text-base font-medium text-balance sm:text-lg lg:text-(length:--text-lead)">
+            {t("role")}
+          </p>
+          
           <div className="hero-reveal hero-d4 mt-5 flex w-full flex-wrap items-center justify-center gap-3 sm:w-auto lg:justify-start">
             <a href={cvHref} download={cvFileName} className={ctaButton}>
               <File className="size-4 sm:size-5" />
@@ -86,14 +83,14 @@ export async function Hero() {
         </div>
 
         <div className="order-1 flex justify-center lg:order-2 lg:justify-end">
-          <div className="hero-photo hero-ring relative aspect-square w-[clamp(9rem,calc(100dvh_-_28.5rem),min(70vw,20rem))] rounded-full lg:w-[clamp(16rem,calc(100dvh_-_10rem),min(100%,36rem))]">
+          <div className="hero-photo hero-ring relative aspect-square w-[clamp(9rem,calc(100dvh_-_32rem),min(70vw,20rem))] sm:w-[clamp(12rem,calc(100dvh_-_32rem),min(70vw,26rem))] rounded-full lg:w-[clamp(16rem,calc(100dvh_-_14rem),min(100%,30rem))]">
             <div className="absolute inset-1.5 overflow-hidden rounded-full bg-background">
             <Image
               src={heroContent.photo}
               alt={t("photoAlt")}
               fill
               priority
-              sizes="(min-width: 1024px) 576px, 70vw"
+              sizes="(min-width: 1920px) 25vw, (min-width: 1024px) 480px, 70vw"
               className="object-cover object-[50%_25%]"
             />
             </div>

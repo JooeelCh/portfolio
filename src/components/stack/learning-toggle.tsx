@@ -24,7 +24,7 @@ export function LearningToggle({
       onClick={onToggle}
       aria-pressed={pressed}
       className={cn(
-        "group relative inline-flex h-14 min-w-14 items-center justify-center gap-2 rounded-2xl px-4 sm:px-5",
+        "group relative inline-flex h-14 min-w-14 flex-col items-center justify-center gap-0.5 rounded-2xl px-3 sm:flex-row sm:gap-2 sm:px-5",
         "bg-[color-mix(in_oklab,var(--accent)_25%,transparent)] text-[var(--foreground)]",
         "transition-colors duration-200 hover:bg-[color-mix(in_oklab,var(--accent)_40%,transparent)]",
         "aria-pressed:bg-[var(--accent)]",
@@ -33,7 +33,7 @@ export function LearningToggle({
       )}
     >
       <GraduationCap className="size-6 sm:size-7" aria-hidden="true" />
-      <span className="sr-only font-mono text-sm sm:not-sr-only">{label}</span>
+      <span className="font-mono text-[0.6875rem] sm:text-sm">{label}</span>
 
       <span
         aria-hidden="true"

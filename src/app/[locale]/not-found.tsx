@@ -5,7 +5,7 @@ export default async function NotFound() {
   const t = await getTranslations("NotFound");
 
   return (
-    <main className="flex min-h-dvh flex-col items-center justify-center gap-4 px-6 text-center">
+    <main id="main" tabIndex={-1} className="outline-none flex min-h-dvh flex-col items-center justify-center gap-4 px-6 text-center">
       <h1 className="text-4xl md:text-6xl">{t("title")}</h1>
       <p>{t("description")}</p>
       <Link href="/" className="btn mt-4">

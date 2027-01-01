@@ -34,10 +34,11 @@ Bilingual (`es` default, `en`) single-page portfolio on Next.js 16 App Router, w
 - `hero.ts` is the single source for name, CV paths and social links / email (`socials.ts` derives from it).
 - A project spans two files: language-neutral data in `projects/data.ts` and per-locale text in `projects/copy.ts`, merged and validated by Zod (`projects/schema.ts`, which caps title, description and tech count).
 - A project's `tech` entries are ids from `stack.ts`, or `{ name }` for tools not listed there.
+- Project images must be standard files: the image optimizer rejects AVIFs whose major brand is `mif1` instead of `avif`. The card box is 2:1, the ratio of the captures.
 
 **Section navigation.** Three pieces share state through `lib/hash.ts`: `lib/hooks/use-section.ts` (IntersectionObserver that highlights the navbar and syncs the URL hash), `layout/hash-scroll.tsx` (intercepts same-page anchor clicks and smooth-scrolls, suppressing hash updates for sections passed on the way) and `layout/language-switcher.tsx` (preserves the hash). A new section needs its id in `SECTION_IDS` and in the link lists of the navbar and footer.
 
-**Contact form.** `lib/schemas/contact.ts` is validated on both client and server. Zod messages are translation keys (`Contact.errors.<key>`), and `actions/contact.ts` returns codes that the client maps to `Contact.toast.error.<code>`. The `website` field is a honeypot; there is no rate limiting.
+**Contact form.** `lib/schemas/contact.ts` is validated on both client and server. Zod messages are translation keys (`Contact.errors.<key>`), and `actions/contact.ts` returns codes that the client maps to `Contact.toast.error.<code>`. The `website` field is a honeypot and Vercel BotID blocks bots. BotID needs three things in sync: the protected paths in `instrumentation-client.ts` (one POST per locale), its rewrite prefix excluded from the `proxy.ts` matcher, and `withBotId` in `next.config.ts`. It only really runs on Vercel; locally the check throws and the action lets the message through. There is no rate limiting. The schema uses `zod/mini` and the form is loaded lazily (`contact/lazy-contact-form.tsx`).
 
 **SEO.** Absolute URLs come from `lib/site.ts`, used by the layout metadata, `sitemap.ts` and `robots.ts`.
 
@@ -50,6 +51,10 @@ Tailwind v4, configured entirely in `app/globals.css` (no config file).
 - `.btn` is unlayered CSS, so it beats Tailwind utilities on the same property. Size it through `--btn-px`, `--btn-fs` and `--btn-icon`.
 - The page has one fixed background (`layout/backdrop.tsx`); sections stay transparent. `.spotlight` cards and the backdrop read `--glow-x` / `--glow-y`, set through `lib/pointer-glow.ts`.
 - `--highlight` is the cyan accent; primary calls to action use `.btn-primary`. Section headings use `layout/section-title.tsx`.
+- Above 1920x960 the whole UI scales through the root `font-size` in `globals.css`, so write sizes in `rem`, not `px`. The navbar is the exception: its measures are pinned in px on `header.fixed`, so anything new inside it that uses a rem token needs that token pinned too.
+- Sections fill at least one screen. Below 960px of height some sizes shrink with `dvh` clamps (`--text-lead`, `--text-note`); their rem maximum is the value at 960px, so they don't scale twice. All sections share the `section-container` width.
+- Scroll entrances use the CSS-only `.reveal` class (`layout/reveal.tsx`). Motion elements that start hidden need `data-motion-fallback` so the `<noscript>` styles in the layout can show them.
+- The navbar's position and behaviour are a settled decision: do not change them.
 - Animations must respect reduced motion (`MotionConfig reducedMotion="user"`, `motion-safe:` or a media query).
 
 Code comments are written in Spanish.

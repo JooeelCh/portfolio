@@ -12,17 +12,17 @@
     "contact": "Contact",
     "stack": "Stack",
     "projects": "Projects",
-    "themeToggle": "Toggle theme"
+    "themeToggle": "Toggle theme",
+    "skip": "Skip to content"
   },
 
   "Hero": {
-    "roles": ["Full Stack Developer","Custom web applications","Software Engineering student"],
     "scroll": "Go to the About section",
     "availability": {
       "available": "Available",
       "busy": "Unavailable"
     },
-    "role": "Software Engineering Student & Full Stack Developer",
+    "role": "Full Stack Developer · Software Engineering Student",
     "cv": "Resume",
     "contact": "Let's talk",
     "photoAlt": "Portrait of Joel Chubrega",
@@ -51,10 +51,6 @@
           "value": "Freelance projects and employment"
         }
       }
-    },
-    "cta": {
-      "text": "I'm open to new professional opportunities and challenges that let me contribute my technical skills, gain new experience and keep growing in the world of software development.",
-      "button": "Connect with me"
     }
   },
 
@@ -98,7 +94,6 @@
       "email": "Email",
       "reason": "Reason",
       "reasonPlaceholder": "Select a reason",
-      "subject": "Subject",
       "message": "Message",
       "submit": "Send",
       "submitting": "Sending"
@@ -113,10 +108,12 @@
       "nameMax": "Name is too long (max 80 characters)",
       "emailInvalid": "Enter a valid email address",
       "reasonRequired": "Choose a reason",
-      "subjectMin": "Subject must be at least 3 characters",
-      "subjectMax": "Subject is too long (max 120 characters)",
       "messageMin": "Message must be at least 10 characters",
       "messageMax": "Message is too long (max 2000 characters)"
+    },
+    "copy": {
+      "label": "Copy email",
+      "done": "Email copied"
     },
     "toast": {
       "success": {

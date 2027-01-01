@@ -4,7 +4,7 @@ Portfolio personal bilingüe (español / inglés) con tema claro y oscuro y form
 
 ## Stack
 
-Next.js (App Router) · React · TypeScript · Tailwind CSS · next-intl · Motion · React Hook Form + Zod · Resend
+Next.js (App Router) · React · TypeScript · Tailwind CSS · next-intl · Motion · React Hook Form + Zod · Resend · Vercel BotID
 
 ## Desarrollo
 
@@ -38,4 +38,4 @@ pnpm dev                     # http://localhost:3000
 - `src/components/`: `sections/` arma la página; el resto se agrupa por sección; `ui/` son primitivos
 - `src/actions/`: envío del formulario
 
-Para agregar un proyecto: datos en `src/content/projects/data.ts`, textos en `copy.ts` e imagen en `public/projects/`.
+Para agregar un proyecto: datos en `src/content/projects/data.ts`, textos en `copy.ts` e imagen en `public/projects/` (proporción 2:1; si es AVIF, que sea AVIF estándar).
